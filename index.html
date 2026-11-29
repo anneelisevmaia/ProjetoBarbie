@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbie Movies | Personagens</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Arial, sans-serif; background: #fff7fb; color: #503b49; }
+
+/* CABEÇALHO */
+header {
+    background: #df83ad; color: white; padding: 22px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 15px;
+}
+.logo { font-family: Georgia, serif; font-size: 27px; font-weight: bold; }
+nav { display: flex; gap: 10px; flex-wrap: wrap; }
+nav button {
+    border: none; background: transparent; color: white; cursor: pointer;
+    font-size: 14px; font-weight: bold; padding: 8px;
+}
+nav button:hover { background: #ffffff35; border-radius: 6px; }
+
+/* CONTEÚDO */
+main { width: 92%; max-width: 1250px; margin: 35px auto; min-height: 65vh; }
+h2 { color: #c65c91; margin-bottom: 12px; font-family: Georgia, serif; }
+.intro { color: #886d7c; line-height: 1.7; margin-bottom: 23px; }
+
+/* PESQUISA */
+#busca {
+    width: 100%; padding: 14px; border: 1px solid #e6a9c5; border-radius: 8px;
+    outline: none; margin-bottom: 25px; font-size: 15px; background: white;
+}
+
+/* LISTAGEM */
+.lista { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.card {
+    background: white; border: 1px solid #f0cada; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 3px 9px #8c4d6815; transition: 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+.foto { width: 100%; height: 235px; object-fit: cover; background: #f5dce8; }
+.sem-foto {
+    width: 100%; height: 235px; background: #f5dce8; display: flex;
+    align-items: center; justify-content: center; color: #bd6d94;
+    text-align: center; padding: 15px;
+}
+.card-info { padding: 15px; }
+.card h3 { color: #bd568a; margin-bottom: 8px; }
+.card p { font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+
+/* BOTÕES */
+.botao {
+    background: #d978a5; color: white; border: none; padding: 10px 13px;
+    border-radius: 6px; cursor: pointer; margin-top: 8px;
+}
+.botao:hover { background: #bd5489; }
+.botao-secundario { background: #f1d4e2; color: #9c4772; }
+.botao-secundario:hover { background: #e8b8cf; }
+
+/* TELAS */
+.tela { display: none; }
+#listagem { display: block; }
+
+/* DETALHES */
+#detalhes { background: white; border-radius: 12px; padding: 25px; }
+.detalhe-conteudo { max-width: 850px; margin: auto; }
+.foto-detalhe {
+    width: 100%; max-width: 420px; height: 380px; object-fit: cover;
+    border-radius: 12px; display: block; margin: 22px auto; background: #f5dce8;
+}
+.detalhe-conteudo h3 { color: #c65c91; margin: 22px 0 8px; }
+.detalhe-conteudo p { line-height: 1.8; margin-bottom: 10px; }
+
+/* FAVORITOS */
+.favorito-item {
+    display: flex; gap: 15px; align-items: center; background: white;
+    border: 1px solid #efc8da; padding: 12px; border-radius: 10px; margin: 12px 0;
+}
+.favorito-item img, .favorito-item .sem-foto {
+    width: 90px; height: 90px; object-fit: cover; border-radius: 8px;
+    background: #f5dce8; font-size: 11px; padding: 5px; flex-shrink: 0;
+}
+.favorito-info { flex: 1; }
+
+/* CONTATO */
+#contato { background: white; padding: 25px; border-radius: 12px; }
+.emails {
+    background: #fff1f7; border: 1px solid #edc1d5; border-radius: 10px;
+    padding: 20px; margin-bottom: 25px; line-height: 2;
+}
+.emails h3 { color: #c65c91; margin-bottom: 12px; }
+.emails p { font-weight: bold; margin-top: 10px; }
+.emails a { color: #bd568a; text-decoration: none; overflow-wrap: anywhere; }
+.emails a:hover { text-decoration: underline; }
+#contato label { display: block; margin: 15px 0 6px; font-weight: bold; }
+#contato input, #contato select, #contato textarea {
+    width: 100%; padding: 12px; border: 1px solid #e6b2ca;
+    border-radius: 7px; font-family: Arial;
+}
+#contato textarea { height: 140px; resize: vertical; }
+
+/* RODAPÉ */
+footer {
+    background: #df83ad; color: white; text-align: center;
+    padding: 25px; margin-top: 50px; line-height: 1.8;
+}
+.vazio { padding: 20px; color: #957a89; background: white; border-radius: 8px; }
+
+/* EXTRAS: filtros, progresso, diário, quiz, modo escuro */
+#busca { margin-bottom: 12px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.filtros select {
+    flex: 1; min-width: 150px; padding: 12px; border: 1px solid #e6a9c5;
+    border-radius: 8px; background: white; font-size: 14px; color: inherit;
+}
+.filtros .botao { margin-top: 0; }
+#contagem { margin-bottom: 10px; font-size: 14px; }
+.progresso { background: white; border: 1px solid #f0cada; border-radius: 10px; padding: 14px; margin-bottom: 18px; }
+.progresso p { font-size: 14px; margin-bottom: 8px; }
+.barra { background: #f5dce8; border-radius: 20px; height: 12px; overflow: hidden; }
+#progressoBarra { height: 100%; width: 0; background: #d978a5; transition: width 0.4s; }
+#recentes { margin-bottom: 18px; font-size: 14px; }
+#recentes .botao { margin: 4px 6px 0 0; padding: 6px 10px; font-size: 12px; }
+.selos { margin-top: 6px; }
+.selo { display: inline-block; background: #f1d4e2; color: #9c4772; border-radius: 20px; padding: 3px 9px; font-size: 11px; margin: 0 5px 5px 0; }
+.estrela-selo { color: #d9a000; }
+.chips { margin: 10px 0; }
+.chip { display: inline-block; background: #f1d4e2; color: #9c4772; border-radius: 20px; padding: 4px 12px; font-size: 13px; margin: 0 6px 6px 0; }
+#diario { background: #fff1f7; border: 1px solid #edc1d5; border-radius: 10px; padding: 18px; margin: 10px 0 18px; }
+#diario .rotulo { font-weight: bold; margin: 14px 0 6px; }
+#diario textarea { width: 100%; height: 100px; padding: 10px; border: 1px solid #e6b2ca; border-radius: 7px; font-family: Arial; resize: vertical; }
+.estrelas { display: flex; gap: 4px; }
+.estrela { background: none; border: none; font-size: 30px; cursor: pointer; color: #d9bfcb; padding: 0; }
+.estrela.ativa { color: #f2b01e; }
+.pergunta { background: white; border: 1px solid #f0cada; border-radius: 12px; padding: 16px; margin: 14px 0; }
+.pergunta h3 { color: #bd568a; margin-bottom: 8px; font-size: 16px; }
+.pergunta label { display: block; padding: 6px 0; cursor: pointer; }
+.resultado-quiz { background: #fff1f7; border: 1px solid #edc1d5; border-radius: 12px; padding: 20px; margin-top: 20px; }
+.resultado-quiz h3 { color: #c65c91; margin-bottom: 8px; }
+.resultado-quiz p { line-height: 1.7; margin-bottom: 8px; }
+.limpar { background: transparent; border: 1px solid white; color: white; border-radius: 6px; padding: 8px 12px; cursor: pointer; margin-top: 10px; }
+details.dados { margin-top: 30px; background: white; border: 1px solid #efc8da; border-radius: 10px; padding: 14px; }
+details.dados summary { cursor: pointer; font-weight: bold; color: #bd568a; }
+details.dados pre { margin-top: 12px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+body.escuro { background: #1f1620; color: #f1dbe6; }
+body.escuro header, body.escuro footer { background: #8e3d66; }
+body.escuro .card, body.escuro #detalhes, body.escuro #contato, body.escuro .favorito-item,
+body.escuro .vazio, body.escuro #busca, body.escuro select, body.escuro input,
+body.escuro textarea, body.escuro .progresso, body.escuro .pergunta, body.escuro details.dados {
+    background: #2d2030; color: #f1dbe6; border-color: #5a3d52;
+}
+body.escuro .emails, body.escuro #diario, body.escuro .resultado-quiz { background: #38283b; border-color: #5a3d52; }
+body.escuro .intro { color: #c9a9bb; }
+body.escuro h2, body.escuro .detalhe-conteudo h3, body.escuro .card h3,
+body.escuro .pergunta h3, body.escuro .resultado-quiz h3 { color: #ff9fc9; }
+body.escuro .botao-secundario, body.escuro .selo, body.escuro .chip { background: #4a3144; color: #ffd3e6; }
+body.escuro .foto, body.escuro .sem-foto, body.escuro .foto-detalhe, body.escuro .barra { background: #3a2a38; }
+body.escuro .emails a { color: #ff9fc9; }
+
+/* RESPONSIVIDADE */
+@media(max-width: 950px) { .lista { grid-template-columns: repeat(3, 1fr); } }
+
+@media(max-width: 650px) {
+    header { flex-direction: column; align-items: flex-start; }
+    .lista { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card img, .sem-foto { height: 190px; }
+    .favorito-item img, .favorito-item .sem-foto { width: 90px; height: 90px; }
+    .card-info { padding: 11px; }
+    .card h3 { font-size: 15px; }
+    .card p { font-size: 12px; }
+    nav { gap: 4px; }
+    nav button { font-size: 12px; padding: 7px; }
+    .foto-detalhe { height: 280px; }
+}
+
+@media(max-width: 360px) { .lista { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+<header>
+    <div class="logo">♡ Barbie Movies</div>
+    <nav>
+        <button onclick="mostrarTela('listagem')">Listagem</button>
+        <button onclick="mostrarTela('detalhes')">Detalhes</button>
+        <button onclick="mostrarTela('favoritos')">Favoritos</button>
+        <button onclick="mostrarTela('quiz')">Quiz</button>
+        <button onclick="mostrarTela('contato')">Contato</button>
+        <button id="btnTema" onclick="alternarTema()">🌙 Escuro</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- TELA DE LISTAGEM -->
+<section id="listagem" class="tela">
+    <h2>Personagens dos filmes Barbie</h2>
+    <p class="intro">
+        Explore o universo dos filmes da Barbie e conheça
+        suas protagonistas, suas histórias e personalidades.
+        Escolha uma personagem para descobrir mais sobre ela.
+    </p>
+    <div class="progresso">
+        <p id="progressoTexto"></p>
+        <div class="barra"><div id="progressoBarra"></div></div>
+    </div>
+
+    <input type="text" id="busca" placeholder="Pesquisar por personagem, filme ou ano..." oninput="pesquisar()">
+
+    <div class="filtros">
+        <select id="filtroTema" onchange="pesquisar()" aria-label="Filtrar por tema">
+            <option value="">Todos os temas</option>
+            <option>Princesas</option>
+            <option>Música</option>
+            <option>Balé</option>
+            <option>Fantasia</option>
+            <option>Oceano</option>
+        </select>
+        <select id="filtroDecada" onchange="pesquisar()" aria-label="Filtrar por década">
+            <option value="">Todas as épocas</option>
+            <option value="2000">Até 2009</option>
+            <option value="2010">De 2010 em diante</option>
+        </select>
+        <select id="ordenar" onchange="pesquisar()" aria-label="Ordenar">
+            <option value="">Ordem padrão</option>
+            <option value="az">Filme A–Z</option>
+            <option value="antigo">Mais antigos primeiro</option>
+            <option value="recente">Mais recentes primeiro</option>
+        </select>
+        <button class="botao botao-secundario" onclick="limparFiltros()">Limpar filtros</button>
+        <button class="botao" onclick="sortearFilme()">🎲 Sortear filme</button>
+    </div>
+
+    <p id="contagem" class="intro"></p>
+
+    <div id="recentes"></div>
+    <div class="lista" id="listaPersonagens"></div>
+</section>
+
+<!-- TELA DE DETALHES -->
+<section id="detalhes" class="tela">
+    <button class="botao botao-secundario" onclick="mostrarTela('listagem')">← Voltar para a lista</button>
+    <div id="informacoesDetalhe"><p class="vazio">Escolha um filme na listagem para ver os detalhes.</p></div>
+</section>
+
+<!-- TELA DE FAVORITOS -->
+<section id="favoritos" class="tela">
+    <h2>♡ Minhas personagens favoritas</h2>
+    <p class="intro">
+        Aqui ficam as personagens que você escolheu guardar.
+        Seus favoritos permanecem salvos no navegador.
+    </p>
+    <div id="listaFavoritos"></div>
+
+    <details class="dados">
+        <summary>Ver dados salvos no navegador (localStorage)</summary>
+        <pre id="dadosSalvos"></pre>
+    </details>
+</section>
+
+<!-- TELA DE QUIZ -->
+<section id="quiz" class="tela">
+    <h2>♡ Qual princesa da Barbie é você?</h2>
+    <p class="intro">
+        Responda as 4 perguntas e descubra com qual personagem você mais combina.
+        Seu último resultado fica salvo no navegador.
+    </p>
+    <div id="quizConteudo"></div>
+    <div id="quizResultado"></div>
+</section>
+
+<!-- TELA DE CONTATO -->
+<section id="contato" class="tela">
+    <h2>♡ Fale com a nossa equipe!</h2>
+    <p class="intro">
+        Dúvidas, elogios ou sugestões?
+        Entre em contato com a nossa equipe!
+        Será um prazer receber sua mensagem e conhecer
+        sua opinião sobre o Barbie Movies.
+    </p>
+
+    <div class="emails">
+        <h3>Entre em contato conosco</h3>
+        <p>Anne Elise</p>
+        <a href="mailto:anne.elise@academico.ifpb.edu.br">anne.elise@academico.ifpb.edu.br</a>
+        <p>Lívia David</p>
+        <a href="mailto:livia.david@academico.ifpb.edu.br">livia.david@academico.ifpb.edu.br</a>
+        <p>Elôa Francelino</p>
+        <a href="mailto:eloa.francelino@academico.ifpb.edu.br">eloa.francelino@academico.ifpb.edu.br</a>
+    </div>
+
+    <form onsubmit="enviarMensagem(event)">
+        <label>Seu nome</label>
+        <input type="text" id="nome" required>
+
+        <label>Seu e-mail</label>
+        <input type="email" id="email" required>
+
+        <label>O que deseja compartilhar?</label>
+        <select id="assunto" required>
+            <option value="">Selecione uma opção</option>
+            <option value="Dúvida">Dúvida</option>
+            <option value="Elogio">Elogio</option>
+            <option value="Sugestão">Sugestão</option>
+        </select>
+
+        <label>Sua mensagem</label>
+        <textarea id="mensagem" placeholder="Escreva sua mensagem aqui..." required></textarea>
+
+        <button class="botao" type="submit">Enviar mensagem ♡</button>
+    </form>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer>
+    <p>♡ Barbie Movies</p>
+    <p>Um universo de histórias e personagens.</p>
+    <p>Projeto escolar de desenvolvimento web. Imagens: Wikipédia.</p>
+    <button class="limpar" onclick="limparDados()">Limpar meus dados salvos</button>
+</footer>
+
+<script>
+
+// CADASTRO DAS PERSONAGENS
+// (as fotos são buscadas automaticamente na Wikipédia;
+//  se quiser forçar uma imagem, adicione foto:"https://..." na personagem)
+
+const todasPersonagens = [
+
+{ nome:"Barbie", filme:"A Estrela do Rock", wiki:["Barbie and the Rockers: Out of This World","Barbie and the Rockers"], ano:1987,
+idade:"Não informada oficialmente",
+personalidade:"Artística, confiante e apaixonada por música.",
+historia:"Barbie aparece como uma estrela do rock, vivendo aventuras relacionadas ao universo musical e às apresentações de sua banda.",
+caracteristicas:"Gosta de cantar, dançar e se apresentar.",
+curiosidade:"É uma das primeiras produções animadas da Barbie." },
+
+{ nome:"Clara", filme:"Em Quebra-Nozes", wiki:["Barbie in the Nutcracker"], ano:2001,
+idade:"Não informada oficialmente",
+personalidade:"Gentil, corajosa e determinada.",
+historia:"Clara recebe um quebra-nozes especial e acaba envolvida em uma aventura mágica. Ao conhecer um reino encantado, precisa ajudar seus habitantes a enfrentar uma ameaça.",
+caracteristicas:"É bondosa, curiosa e valoriza a amizade.",
+curiosidade:"A história é inspirada no clássico O Quebra-Nozes." },
+
+{ nome:"Rapunzel", filme:"Barbie como Rapunzel", wiki:["Barbie as Rapunzel"], ano:2002,
+idade:"Não informada oficialmente",
+personalidade:"Criativa, inteligente e sonhadora.",
+historia:"Rapunzel vive sob o controle de Gothel, mas encontra na pintura uma maneira de expressar sua criatividade e descobrir novos caminhos. Durante sua jornada, começa a descobrir verdades sobre seu passado.",
+caracteristicas:"Possui talento artístico e gosta de pintar.",
+curiosidade:"Seu pincel mágico possui poderes especiais." },
+
+{ nome:"Odette", filme:"O Lago dos Cisnes", wiki:["Barbie of Swan Lake"], ano:2003,
+idade:"Não informada oficialmente",
+personalidade:"Bondosa, corajosa e determinada.",
+historia:"Odette entra em uma floresta encantada e é transformada em cisne por um feiticeiro. Com a ajuda de seus amigos, precisa enfrentar a magia que ameaça aquele lugar.",
+caracteristicas:"Valoriza a natureza, a liberdade e a amizade.",
+curiosidade:"O filme possui inspiração no balé O Lago dos Cisnes." },
+
+{ nome:"Anneliese e Erika", filme:"A Princesa e a Plebeia", wiki:["Barbie as the Princess and the Pauper"], ano:2004,
+idade:"Não informada oficialmente",
+personalidade:"Anneliese é inteligente e responsável. Erika é independente e sonhadora.",
+historia:"Anneliese é uma princesa e Erika é uma jovem que trabalha como cantora. As duas possuem aparências muito parecidas e acabam se conhecendo, descobrindo que podem ajudar uma à outra.",
+caracteristicas:"As duas personagens possuem sonhos e realidades diferentes, mas desenvolvem uma amizade importante.",
+curiosidade:"O filme apresenta as duas protagonistas em uma história de troca de identidades." },
+
+{ nome:"Elina", filme:"Fairytopia", wiki:["Barbie: Fairytopia","Barbie Fairytopia"], ano:2005,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, gentil e persistente.",
+historia:"Elina é uma fada das flores que nasceu sem asas. Quando seu mundo é ameaçado, ela inicia uma jornada para ajudar a proteger Fairytopia.",
+caracteristicas:"É determinada e valoriza seus amigos.",
+curiosidade:"Sua história continua em outros filmes da série Fairytopia." },
+
+{ nome:"Annika", filme:"A Magia de Aladus", wiki:["Barbie and the Magic of Pegasus","Barbie and the Magic of Pegasus 3-D"], ano:2005,
+idade:"Não informada oficialmente",
+personalidade:"Aventureira, independente e corajosa.",
+historia:"Annika é uma princesa que precisa enfrentar desafios para salvar sua família. Durante sua aventura, descobre segredos e conhece criaturas mágicas.",
+caracteristicas:"É determinada e não desiste facilmente.",
+curiosidade:"Sua história envolve uma criatura alada chamada Brietta." },
+
+{ nome:"Barbie", filme:"O Diário da Barbie", wiki:["The Barbie Diaries","Barbie Diaries"], ano:2006,
+idade:"Adolescente; idade exata não informada oficialmente",
+personalidade:"Sonhadora, sensível e determinada.",
+historia:"Barbie enfrenta situações comuns da adolescência, envolvendo amizades, escola, sentimentos e descobertas pessoais. A história acompanha suas experiências e seus sonhos.",
+caracteristicas:"Gosta de música, moda e de passar tempo com suas amigas.",
+curiosidade:"A produção apresenta uma versão mais próxima da vida cotidiana da personagem." },
+
+{ nome:"Elina", filme:"Fairytopia: Mermaidia", wiki:["Barbie Fairytopia: Mermaidia","Barbie: Fairytopia: Mermaidia"], ano:2006,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, generosa e determinada.",
+historia:"Elina parte para Mermaidia para ajudar seu amigo Nalu. Durante a aventura, precisa enfrentar desafios e tomar decisões importantes.",
+caracteristicas:"Valoriza a amizade e está disposta a ajudar os outros.",
+curiosidade:"É a continuação da história de Fairytopia." },
+
+{ nome:"Genevieve", filme:"As 12 Princesas Bailarinas", wiki:["Barbie in the 12 Dancing Princesses","The 12 Dancing Princesses (2006 film)"], ano:2006,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, alegre e responsável.",
+historia:"Genevieve e suas onze irmãs enfrentam dificuldades quando uma pessoa ameaça a união de sua família. Juntas, descobrem um lugar mágico que pode ajudá-las.",
+caracteristicas:"Ama dançar e valoriza a união entre irmãs.",
+curiosidade:"O filme apresenta doze princesas com personalidades diferentes." },
+
+{ nome:"Elina", filme:"Fairytopia: A Magia do Arco-Íris", wiki:["Barbie Fairytopia: Magic of the Rainbow","Fairytopia: Magic of the Rainbow"], ano:2007,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, determinada e gentil.",
+historia:"Elina precisa participar de um importante treinamento de fadas e enfrentar uma ameaça que pode prejudicar Fairytopia.",
+caracteristicas:"É persistente e acredita na importância de trabalhar em equipe.",
+curiosidade:"É a terceira aventura da personagem na série Fairytopia." },
+
+{ nome:"Rosella", filme:"A Princesa da Ilha", wiki:["Barbie as the Island Princess"], ano:2007,
+idade:"Não informada oficialmente",
+personalidade:"Carinhosa, curiosa e alegre.",
+historia:"Rosella foi criada em uma ilha por animais após um naufrágio. Ao conhecer pessoas de outro reino, começa a descobrir suas origens e sua ligação com a realeza.",
+caracteristicas:"Tem uma ligação especial com os animais e gosta de cantar.",
+curiosidade:"Consegue se comunicar com seus amigos animais." },
+
+{ nome:"Mariposa", filme:"Butterfly: A Nova Aventura em Fairytopia", wiki:["Barbie: Mariposa","Barbie Mariposa"], ano:2008,
+idade:"Não informada oficialmente",
+personalidade:"Inteligente, curiosa e corajosa.",
+historia:"Mariposa é uma fada que gosta de ler e conhecer histórias. Durante sua aventura, precisa enfrentar desafios e ajudar a proteger seu mundo.",
+caracteristicas:"É observadora e possui grande imaginação.",
+curiosidade:"A personagem também aparece em uma continuação ao lado da Princesa Catania." },
+
+{ nome:"Liana e Alexa", filme:"O Castelo de Diamante", wiki:["Barbie and the Diamond Castle"], ano:2008,
+idade:"Não informada oficialmente",
+personalidade:"Liana é gentil e leal. Alexa é criativa e um pouco tímida.",
+historia:"As duas amigas encontram um espelho mágico e descobrem uma aventura que as leva em busca do Castelo de Diamante. Durante o caminho, enfrentam dificuldades e fortalecem sua amizade.",
+caracteristicas:"As duas gostam de música e valorizam a amizade.",
+curiosidade:"A amizade entre elas é o principal tema da história." },
+
+{ nome:"Eden", filme:"A Canção de Natal", wiki:["Barbie in A Christmas Carol","Barbie in a Christmas Carol"], ano:2008,
+idade:"Não informada oficialmente",
+personalidade:"Inicialmente egoísta, mas capaz de refletir sobre suas atitudes.",
+historia:"Eden é uma cantora que coloca sua carreira acima das necessidades das pessoas ao seu redor. Depois de experiências mágicas, começa a perceber a importância da generosidade.",
+caracteristicas:"É talentosa e possui grande ambição artística.",
+curiosidade:"A produção é inspirada em Um Conto de Natal." },
+
+{ nome:"Thumbelina", filme:"A Pequena Polegar", wiki:["Barbie Presents: Thumbelina","Thumbelina (Barbie)"], ano:2009,
+idade:"Não informada oficialmente",
+personalidade:"Alegre, determinada e preocupada com a natureza.",
+historia:"Thumbelina vive em um ambiente natural que está ameaçado. Ao lado de suas amigas, procura proteger seu habitat e mostrar a importância de preservar a natureza.",
+caracteristicas:"É criativa e valoriza o meio ambiente.",
+curiosidade:"Sua história é inspirada no conto A Polegarzinha." },
+
+{ nome:"Corinne", filme:"As Três Mosqueteiras", wiki:["Barbie and the Three Musketeers"], ano:2009,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, independente e determinada.",
+historia:"Corinne sonha em se tornar uma mosqueteira. Ao chegar a Paris, conhece outras jovens que compartilham o mesmo objetivo e juntas enfrentam uma missão importante.",
+caracteristicas:"É habilidosa e acredita em seus sonhos.",
+curiosidade:"Sua história é inspirada em Os Três Mosqueteiros." },
+
+{ nome:"Merliah", filme:"Vida de Sereia", wiki:["Barbie in A Mermaid Tale","Barbie in a Mermaid Tale"], ano:2010,
+idade:"Não informada oficialmente",
+personalidade:"Aventureira, esportiva e independente.",
+historia:"Merliah é uma surfista que descobre possuir uma ligação com o mundo das sereias. Ao conhecer sua origem, precisa ajudar a proteger o reino submarino.",
+caracteristicas:"Gosta de surfar e enfrentar desafios.",
+curiosidade:"Sua história continua em Vida de Sereia 2." },
+
+{ nome:"Barbie", filme:"Moda e Magia", wiki:["Barbie: A Fashion Fairytale","Barbie A Fashion Fairytale"], ano:2010,
+idade:"Não informada oficialmente",
+personalidade:"Criativa, otimista e determinada.",
+historia:"Barbie enfrenta dificuldades em sua carreira e viaja para Paris. Lá, conhece novas pessoas e descobre um mundo de criatividade, moda e novas oportunidades.",
+caracteristicas:"Gosta de moda, criatividade e de ajudar os outros.",
+curiosidade:"A produção apresenta um universo ligado à criação de roupas." },
+
+{ nome:"Barbie", filme:"O Segredo das Fadas", wiki:["Barbie: A Fairy Secret","Barbie A Fairy Secret"], ano:2011,
+idade:"Não informada oficialmente",
+personalidade:"Curiosa, corajosa e leal.",
+historia:"Barbie descobre que as fadas existem e vivem escondidas entre os humanos. Quando Ken desaparece, ela parte em uma aventura para encontrá-lo.",
+caracteristicas:"Valoriza a amizade e enfrenta desafios com coragem.",
+curiosidade:"O filme apresenta um mundo mágico escondido." },
+
+{ nome:"Blair", filme:"Escola de Princesas", wiki:["Barbie: Princess Charm School","Barbie Princess Charm School"], ano:2011,
+idade:"Não informada oficialmente",
+personalidade:"Bondosa, trabalhadora e dedicada.",
+historia:"Blair ganha a oportunidade de estudar em uma escola de princesas. Mesmo enfrentando dificuldades, demonstra suas qualidades e descobre segredos sobre sua origem.",
+caracteristicas:"É humilde, dedicada e gosta de ajudar as pessoas.",
+curiosidade:"Sua história envolve uma descoberta sobre sua família." },
+
+{ nome:"Barbie e suas irmãs", filme:"Um Natal Perfeito", wiki:["Barbie: A Perfect Christmas","Barbie A Perfect Christmas"], ano:2011,
+idade:"Não informada oficialmente",
+personalidade:"Alegres, familiares e otimistas.",
+historia:"Barbie e suas irmãs planejam passar o Natal juntas, mas uma viagem inesperada muda seus planos. Elas precisam aprender a aproveitar o momento e a companhia umas das outras.",
+caracteristicas:"A história destaca a relação familiar e a união.",
+curiosidade:"O filme apresenta as irmãs de Barbie em uma aventura natalina." },
+
+{ nome:"Merliah", filme:"Vida de Sereia 2", wiki:["Barbie in A Mermaid Tale 2","Barbie in a Mermaid Tale 2"], ano:2012,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, esportiva e determinada.",
+historia:"Merliah retorna ao mundo das sereias e precisa enfrentar novos desafios para proteger o reino submarino. Ao longo da aventura, aprende ainda mais sobre suas responsabilidades.",
+caracteristicas:"É apaixonada pelo surfe e pelo oceano.",
+curiosidade:"É a continuação de Barbie: Vida de Sereia." },
+
+{ nome:"Tori e Keira", filme:"A Princesa e a Pop Star", wiki:["Barbie: The Princess & the Popstar","Barbie: The Princess and the Popstar"], ano:2012,
+idade:"Não informada oficialmente",
+personalidade:"Tori é sonhadora e animada. Keira é talentosa e determinada.",
+historia:"Tori é uma princesa que gosta de música, enquanto Keira é uma cantora famosa. Ao se conhecerem, descobrem que possuem sonhos parecidos e acabam trocando de lugares.",
+caracteristicas:"As duas compartilham o amor pela música e pelas apresentações.",
+curiosidade:"A história mostra duas jovens descobrindo novas experiências." },
+
+{ nome:"Kristyn", filme:"As Sapatilhas Mágicas", wiki:["Barbie in The Pink Shoes","Barbie in the Pink Shoes"], ano:2013,
+idade:"Não informada oficialmente",
+personalidade:"Criativa, dedicada e corajosa.",
+historia:"Kristyn é uma bailarina que encontra sapatilhas mágicas. Ao experimentá-las, é transportada para mundos inspirados em apresentações clássicas de balé.",
+caracteristicas:"Ama dançar e demonstra persistência.",
+curiosidade:"O filme apresenta referências a histórias clássicas do balé." },
+
+{ nome:"Mariposa e Catania", filme:"Butterfly e a Princesa Fairy", wiki:["Barbie: Mariposa & Her Butterfly Fairy Friends","Barbie Mariposa and the Fairy Princess"], ano:2013,
+idade:"Não informada oficialmente",
+personalidade:"Mariposa é curiosa e corajosa. Catania é gentil e determinada.",
+historia:"Mariposa conhece a Princesa Catania e as duas precisam unir forças para enfrentar uma ameaça ao reino das fadas.",
+caracteristicas:"As protagonistas valorizam a amizade e a cooperação.",
+curiosidade:"É uma continuação da história de Mariposa." },
+
+{ nome:"Barbie e suas irmãs", filme:"Uma Aventura de Cavalos", wiki:["Barbie & Her Sisters in A Pony Tale","Barbie and Her Sisters in A Pony Tale"], ano:2013,
+idade:"Não informada oficialmente",
+personalidade:"Aventureiras, carinhosas e determinadas.",
+historia:"Barbie e suas irmãs vivem uma aventura relacionada ao mundo dos cavalos. Durante a viagem, conhecem novos lugares e fortalecem seus laços familiares.",
+caracteristicas:"A história destaca a relação das irmãs com os animais.",
+curiosidade:"Os cavalos têm papel importante na aventura." },
+
+{ nome:"Lumina", filme:"A Sereia das Pérolas", wiki:["Barbie: The Pearl Princess","Barbie The Pearl Princess"], ano:2014,
+idade:"Não informada oficialmente",
+personalidade:"Criativa, alegre e corajosa.",
+historia:"Lumina é uma jovem sereia que possui um poder especial relacionado às pérolas. Durante sua aventura, descobre segredos sobre sua origem e seu papel no reino submarino.",
+caracteristicas:"Gosta de criar penteados e possui habilidades mágicas.",
+curiosidade:"Seu poder está relacionado às pérolas." },
+
+{ nome:"Alexa", filme:"O Portal Secreto", wiki:["Barbie and the Secret Door"], ano:2014,
+idade:"Não informada oficialmente",
+personalidade:"Tímida, criativa e imaginativa.",
+historia:"Alexa é uma princesa que descobre um portal para um mundo mágico. Nesse lugar, conhece criaturas encantadas e precisa ajudar a proteger o reino.",
+caracteristicas:"Gosta de ler e descobrir novos mundos.",
+curiosidade:"A história apresenta criaturas mágicas e um reino encantado." },
+
+{ nome:"Kara", filme:"Super Princesa", wiki:["Barbie in Princess Power","Barbie: Princess Power"], ano:2015,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, generosa e determinada.",
+historia:"Kara é uma princesa que ganha poderes especiais depois de um encontro mágico. Com suas novas habilidades, decide ajudar as pessoas e enfrentar ameaças ao reino.",
+caracteristicas:"Possui espírito de justiça e gosta de ajudar os outros.",
+curiosidade:"Ela assume uma identidade de super-heroína." },
+
+{ nome:"Courtney e Erika", filme:"Rainhas do Rock", wiki:["Barbie in Rock 'N Royals","Barbie in Rock 'n Royals"], ano:2015,
+idade:"Não informada oficialmente",
+personalidade:"Courtney é dedicada e educada. Erika é extrovertida e musical.",
+historia:"Courtney e Erika acabam em acampamentos diferentes dos que esperavam. Durante essa experiência, conhecem novas pessoas e descobrem suas capacidades.",
+caracteristicas:"As duas possuem talentos artísticos e musicais.",
+curiosidade:"A história mistura o universo da realeza com o da música." },
+
+{ nome:"Barbie e suas irmãs", filme:"Uma Aventura de Cachorrinhos", wiki:["Barbie & Her Sisters in The Great Puppy Adventure","Barbie and Her Sisters in The Great Puppy Adventure"], ano:2015,
+idade:"Não informada oficialmente",
+personalidade:"Carinhosas, aventureiras e responsáveis.",
+historia:"Barbie e suas irmãs encontram uma aventura envolvendo cachorrinhos e precisam trabalhar juntas para resolver os acontecimentos.",
+caracteristicas:"Gostam de animais e valorizam a família.",
+curiosidade:"Os cachorrinhos são parte importante da história." },
+
+{ nome:"Barbie, Teresa e Renee", filme:"As Agentes Secretas", wiki:["Barbie: Spy Squad","Barbie Spy Squad"], ano:2016,
+idade:"Não informada oficialmente",
+personalidade:"Inteligentes, corajosas e habilidosas.",
+historia:"Barbie e suas amigas são recrutadas para uma missão especial. Juntas, utilizam suas habilidades para investigar acontecimentos e resolver mistérios.",
+caracteristicas:"Trabalham em equipe e demonstram raciocínio rápido.",
+curiosidade:"As protagonistas vivem uma aventura no universo da espionagem." },
+
+{ nome:"Barbie", filme:"Aventura nas Estrelas", wiki:["Barbie: Star Light Adventure","Barbie Star Light Adventure"], ano:2016,
+idade:"Não informada oficialmente",
+personalidade:"Corajosa, curiosa e determinada.",
+historia:"Barbie vive uma aventura espacial e precisa enfrentar desafios para ajudar a salvar o universo. Durante sua jornada, conhece novos amigos e descobre suas capacidades.",
+caracteristicas:"É aventureira e valoriza a amizade.",
+curiosidade:"A produção apresenta um universo futurista." },
+
+{ nome:"Barbie e suas irmãs", filme:"Em Busca dos Cachorrinhos", wiki:["Barbie & Her Sisters in a Puppy Chase","Barbie and Her Sisters in a Puppy Chase"], ano:2016,
+idade:"Não informada oficialmente",
+personalidade:"Aventureiras, carinhosas e persistentes.",
+historia:"Barbie e suas irmãs vivem uma nova aventura em busca de cachorrinhos. Durante a jornada, precisam trabalhar juntas e utilizar suas habilidades.",
+caracteristicas:"Demonstram carinho pelos animais e união familiar.",
+curiosidade:"A produção continua as aventuras das irmãs com seus animais." },
+
+{ nome:"Barbie", filme:"Em um Mundo de Video Game", wiki:["Barbie Video Game Hero"], ano:2017,
+idade:"Não informada oficialmente",
+personalidade:"Inteligente, criativa e corajosa.",
+historia:"Barbie é transportada para dentro de um videogame e precisa enfrentar desafios em diferentes fases. Com a ajuda de novos amigos, procura resolver os problemas do jogo.",
+caracteristicas:"Possui raciocínio rápido e gosta de desafios.",
+curiosidade:"O filme mistura aventura e elementos de videogame." },
+
+{ nome:"Barbie", filme:"Os Golfinhos Mágicos", wiki:["Barbie: Dolphin Magic","Barbie Dolphin Magic"], ano:2017,
+idade:"Não informada oficialmente",
+personalidade:"Curiosa, gentil e preocupada com a natureza.",
+historia:"Durante uma aventura no oceano, Barbie conhece criaturas marinhas especiais e descobre segredos relacionados ao mundo submarino. Ela e suas irmãs procuram proteger os animais.",
+caracteristicas:"Gosta de explorar a natureza e ajudar os animais.",
+curiosidade:"O oceano e os golfinhos são elementos centrais da história." },
+
+{ nome:"Barbie", filme:"O Mistério da Sereia Mágica", wiki:["Barbie Dreamhouse Adventures: Magical Mermaid Mystery","Barbie Dreamhouse Adventures"], ano:2019,
+idade:"Não informada oficialmente",
+personalidade:"Aventureira, curiosa e determinada.",
+historia:"A personagem é apresentada em uma aventura relacionada ao universo mágico das sereias. A história envolve descobertas e desafios em um ambiente fantástico.",
+caracteristicas:"Valoriza a amizade e a descoberta de novos lugares.",
+curiosidade:"O título foi mantido conforme aparece na lista de referência do projeto." }
+
+];
+
+// FILMES EXIBIDOS NO SITE (10 escolhidos)
+const filmesEscolhidos = [
+    "O Castelo de Diamante",
+    "A Princesa e a Plebeia",
+    "Barbie como Rapunzel",
+    "O Lago dos Cisnes",
+    "Escola de Princesas",
+    "A Princesa da Ilha",
+    "As 12 Princesas Bailarinas",
+    "A Princesa e a Pop Star",
+    "Vida de Sereia",
+    "Os Golfinhos Mágicos"
+];
+
+const temasPorFilme = {
+    "O Castelo de Diamante": ["Música", "Fantasia"],
+    "A Princesa e a Plebeia": ["Princesas", "Música"],
+    "Barbie como Rapunzel": ["Princesas", "Fantasia"],
+    "O Lago dos Cisnes": ["Balé", "Fantasia"],
+    "Escola de Princesas": ["Princesas"],
+    "A Princesa da Ilha": ["Princesas"],
+    "As 12 Princesas Bailarinas": ["Balé", "Princesas"],
+    "A Princesa e a Pop Star": ["Música", "Princesas"],
+    "Vida de Sereia": ["Oceano", "Fantasia"],
+    "Os Golfinhos Mágicos": ["Oceano"]
+};
+
+const personagens = filmesEscolhidos
+    .map(f => todasPersonagens.find(p => p.filme === f))
+    .filter(Boolean)
+    .map(p => ({ ...p, temas: temasPorFilme[p.filme] || [] }));
+
+
+// ===== IMAGENS AUTOMÁTICAS (Wikipédia, por título exato) =====
+
+let cacheFotos = {};
+try { cacheFotos = JSON.parse(localStorage.getItem("cacheFotosV4")) || {}; } catch (e) {}
+
+const buscasEmAndamento = {};
+
+function fotoDoTitulo(titulo) {
+
+    const url =
+        "https://en.wikipedia.org/w/api.php" +
+        "?action=query&redirects=1&prop=pageimages&piprop=thumbnail" +
+        "&pithumbsize=500&pilicense=any&format=json&origin=*" +
+        "&titles=" + encodeURIComponent(titulo);
+
+    return fetch(url)
+        .then(r => r.json())
+        .then(dados => {
+            const paginas = dados.query ? Object.values(dados.query.pages) : [];
+            const generica = /^(list of|barbie$|barbie \(|barbie films|barbie film series|barbie franchise|mattel)/i;
+            const pg = paginas.find(x => x.thumbnail && !generica.test(x.title));
+            return pg ? pg.thumbnail.source : "";
+        })
+        .catch(() => "");
+
+}
+
+async function procurarFoto(p) {
+
+    for (const titulo of (p.wiki || [])) {
+        const foto = await fotoDoTitulo(titulo);
+        if (foto) return foto;
+    }
+
+    return "";
+
+}
+
+function buscarFoto(p) {
+
+    // URL manual (opcional): foto:"https://..."
+    if (p.foto && p.foto.startsWith("http")) {
+        return Promise.resolve(p.foto);
+    }
+
+    const chave = p.filme + "|" + p.ano;
+
+    if (cacheFotos[chave]) return Promise.resolve(cacheFotos[chave]);
+
+    if (buscasEmAndamento[chave]) return buscasEmAndamento[chave];
+
+    buscasEmAndamento[chave] = procurarFoto(p).then(foto => {
+
+        const repetida = Object.keys(cacheFotos).some(k => k !== chave && cacheFotos[k] === foto);
+
+        if (repetida) return "";
+
+        if (foto) {
+            cacheFotos[chave] = foto;
+            try { localStorage.setItem("cacheFotosV4", JSON.stringify(cacheFotos)); } catch (e) {}
+        }
+
+        return foto;
+
+    });
+
+    return buscasEmAndamento[chave];
+
+}
+
+
+function imagemHTML(p, classe) {
+
+    const indice = personagens.indexOf(p);
+
+    return `<img class="${classe}" data-indice="${indice}" alt="${p.nome}">`;
+
+}
+
+
+function semFoto(img, p) {
+
+    img.outerHTML = `<div class="sem-foto">${p.nome}<br>${p.filme}</div>`;
+
+}
+
+
+function preencherImagens() {
+
+    document.querySelectorAll("img[data-indice]").forEach(img => {
+
+        const p = personagens[img.dataset.indice];
+
+        buscarFoto(p).then(foto => {
+
+            if (foto) {
+                img.onerror = () => semFoto(img, p);
+                img.src = foto;
+            } else {
+                semFoto(img, p);
+            }
+
+        });
+
+    });
+
+}
+
+
+// LISTAGEM
+
+function carregarPersonagens(lista = personagens) {
+
+    const area = document.getElementById("listaPersonagens");
+
+    area.innerHTML = "";
+
+    if (lista.length === 0) {
+        area.innerHTML = "<p class='vazio'>Nenhuma personagem encontrada.</p>";
+        return;
+    }
+
+    lista.forEach(p => {
+
+        const indice = personagens.indexOf(p);
+
+        area.innerHTML += `
+
+            <article class="card">
+
+                ${imagemHTML(p, "foto")}
+
+                <div class="card-info">
+
+                    <h3>${p.nome}</h3>
+                    <p>${p.filme}</p>
+                    <p>${p.ano}</p>
+
+                    ${selosCard(p)}
+
+                    <button class="botao" onclick="abrirDetalhes(${indice})">
+                        Ver detalhes
+                    </button>
+
+                    <br>
+
+                    <button class="botao botao-secundario" onclick="adicionarFavorito(${indice})">
+                        ♡ Favoritar
+                    </button>
+
+                </div>
+
+            </article>
+
+        `;
+
+    });
+
+    preencherImagens();
+
+}
+
+
+// PESQUISA + FILTROS + ORDENAÇÃO (a última escolha fica salva)
+
+function pesquisar() {
+
+    const texto = document.getElementById("busca").value.toLowerCase().trim();
+    const tema = document.getElementById("filtroTema").value;
+    const epoca = document.getElementById("filtroDecada").value;
+    const ordem = document.getElementById("ordenar").value;
+
+    try {
+        localStorage.setItem("barbieFiltros", JSON.stringify({ texto, tema, epoca, ordem }));
+    } catch (e) {}
+
+    const resultado = personagens.filter(p =>
+        (p.nome.toLowerCase().includes(texto) ||
+         p.filme.toLowerCase().includes(texto) ||
+         String(p.ano).includes(texto)) &&
+        (!tema || p.temas.includes(tema)) &&
+        (!epoca || (epoca === "2000" ? p.ano < 2010 : p.ano >= 2010))
+    );
+
+    if (ordem === "az") resultado.sort((a, b) => a.filme.localeCompare(b.filme, "pt-BR"));
+    if (ordem === "antigo") resultado.sort((a, b) => a.ano - b.ano);
+    if (ordem === "recente") resultado.sort((a, b) => b.ano - a.ano);
+
+    document.getElementById("contagem").textContent =
+        resultado.length + " de " + personagens.length + " filmes";
+
+    carregarPersonagens(resultado);
+
+}
+
+
+function limparFiltros() {
+
+    document.getElementById("busca").value = "";
+    document.getElementById("filtroTema").value = "";
+    document.getElementById("filtroDecada").value = "";
+    document.getElementById("ordenar").value = "";
+
+    pesquisar();
+
+}
+
+
+function sortearFilme() {
+
+    abrirDetalhes(Math.floor(Math.random() * personagens.length));
+
+}
+
+
+// DETALHES
+
+function abrirDetalhes(indice) {
+
+    const p = personagens[indice];
+
+    document.getElementById("informacoesDetalhe").innerHTML = `
+
+        <div class="detalhe-conteudo">
+
+            ${imagemHTML(p, "foto-detalhe")}
+
+            <h2>${p.nome}</h2>
+
+            <p><strong>Filme:</strong> ${p.filme}</p>
+            <p><strong>Ano de lançamento:</strong> ${p.ano}</p>
+            <p><strong>Idade:</strong> ${p.idade}</p>
+
+            <div class="chips">${p.temas.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+
+            <h3>Personalidade</h3>
+            <p>${p.personalidade}</p>
+
+            <h3>História</h3>
+            <p>${p.historia}</p>
+
+            <h3>Características</h3>
+            <p>${p.caracteristicas}</p>
+
+            <h3>Curiosidade</h3>
+            <p>${p.curiosidade}</p>
+
+            <h3>Meu diário</h3>
+            <div id="diario"></div>
+
+            <button class="botao" onclick="adicionarFavorito(${indice})">
+                ♡ Adicionar aos favoritos
+            </button>
+
+        </div>
+
+    `;
+
+    preencherImagens();
+
+    renderDiario(indice);
+
+    registrarRecente(p);
+
+    mostrarTela("detalhes");
+
+}
+
+
+// FAVORITOS
+
+function obterFavoritos() {
+
+    try {
+        return JSON.parse(localStorage.getItem("favoritosV2")) || [];
+    } catch (e) {
+        return [];
+    }
+
+}
+
+
+function adicionarFavorito(indice) {
+
+    let favoritos = obterFavoritos();
+
+    if (favoritos.includes(indice)) {
+        alert("Essa personagem já está nos favoritos!");
+        return;
+    }
+
+    favoritos.push(indice);
+
+    localStorage.setItem("favoritosV2", JSON.stringify(favoritos));
+
+    alert("Personagem adicionada aos favoritos!");
+
+}
+
+
+function carregarFavoritos() {
+
+    const area = document.getElementById("listaFavoritos");
+
+    const favoritos = obterFavoritos();
+
+    area.innerHTML = "";
+
+    if (favoritos.length === 0) {
+        area.innerHTML = "<p class='vazio'>Você ainda não adicionou personagens favoritas.</p>";
+        return;
+    }
+
+    favoritos.forEach(indice => {
+
+        const p = personagens[indice];
+
+        if (!p) return;
+
+        area.innerHTML += `
+
+            <div class="favorito-item">
+
+                ${imagemHTML(p, "foto")}
+
+                <div class="favorito-info">
+
+                    <h3>${p.nome}</h3>
+                    <p>${p.filme}</p>
+
+                    <button class="botao" onclick="abrirDetalhes(${indice})">
+                        Ver detalhes
+                    </button>
+
+                    <button class="botao botao-secundario" onclick="removerFavorito(${indice})">
+                        Remover
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    preencherImagens();
+
+}
+
+
+function removerFavorito(indice) {
+
+    let favoritos = obterFavoritos();
+
+    favoritos = favoritos.filter(item => item !== indice);
+
+    localStorage.setItem("favoritosV2", JSON.stringify(favoritos));
+
+    carregarFavoritos();
+
+}
+
+
+// CONTATO
+
+function enviarMensagem(event) {
+
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const assunto = document.getElementById("assunto").value;
+    const mensagem = document.getElementById("mensagem").value;
+
+    const destinatarios = [
+        "anne.elise@academico.ifpb.edu.br",
+        "livia.david@academico.ifpb.edu.br",
+        "eloa.francelino@academico.ifpb.edu.br"
+    ];
+
+    const titulo = encodeURIComponent(assunto + " - Barbie Movies");
+
+    const corpo = encodeURIComponent(
+        "Nome: " + nome +
+        "\nE-mail: " + email +
+        "\nAssunto: " + assunto +
+        "\n\nMensagem:\n" + mensagem
+    );
+
+    window.location.href =
+        "mailto:" + destinatarios.join(",") +
+        "?subject=" + titulo +
+        "&body=" + corpo;
+
+}
+
+
+// NAVEGAÇÃO
+
+function mostrarTela(tela) {
+
+    ["listagem", "detalhes", "favoritos", "quiz", "contato"].forEach(nome => {
+        document.getElementById(nome).style.display = "none";
+    });
+
+    document.getElementById(tela).style.display = "block";
+
+    if (tela === "favoritos") {
+        carregarFavoritos();
+        atualizarDadosSalvos();
+    }
+
+    if (tela === "quiz") {
+        renderQuiz();
+    }
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ===== DADOS DO USUÁRIO (localStorage: "barbieDados") =====
+
+function lerDados() {
+
+    try {
+        const d = JSON.parse(localStorage.getItem("barbieDados")) || {};
+        return {
+            assistidos: d.assistidos || {},
+            notas: d.notas || {},
+            anotacoes: d.anotacoes || {},
+            recentes: d.recentes || []
+        };
+    } catch (e) {
+        return { assistidos: {}, notas: {}, anotacoes: {}, recentes: [] };
+    }
+
+}
+
+function salvarDados(d) {
+
+    try { localStorage.setItem("barbieDados", JSON.stringify(d)); } catch (e) {}
+
+    atualizarProgresso();
+
+}
+
+function escapar(t) {
+
+    return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+}
+
+function atualizarProgresso() {
+
+    const d = lerDados();
+
+    const vistos = personagens.filter(p => d.assistidos[p.filme]).length;
+
+    document.getElementById("progressoTexto").textContent =
+        "Você assistiu " + vistos + " de " + personagens.length + " filmes";
+
+    document.getElementById("progressoBarra").style.width =
+        (vistos / personagens.length * 100) + "%";
+
+}
+
+function selosCard(p) {
+
+    const d = lerDados();
+    let html = "";
+
+    if (d.assistidos[p.filme]) html += '<span class="selo">✓ Assistido</span>';
+
+    if (d.notas[p.filme]) {
+        html += '<span class="selo estrela-selo">' +
+            "★".repeat(d.notas[p.filme]) + "☆".repeat(5 - d.notas[p.filme]) + "</span>";
+    }
+
+    return html ? '<div class="selos">' + html + "</div>" : "";
+
+}
+
+function renderDiario(indice) {
+
+    const alvo = document.getElementById("diario");
+
+    if (!alvo) return;
+
+    const p = personagens[indice];
+    const d = lerDados();
+    const nota = d.notas[p.filme] || 0;
+    const visto = !!d.assistidos[p.filme];
+
+    let estrelas = "";
+
+    for (let i = 1; i <= 5; i++) {
+        estrelas += `<button class="estrela ${i <= nota ? "ativa" : ""}" onclick="definirNota(${indice}, ${i})" aria-label="${i} estrelas">★</button>`;
+    }
+
+    alvo.innerHTML = `
+        <button class="botao" onclick="alternarAssistido(${indice})">
+            ${visto ? "✓ Assistido (clique para desmarcar)" : "Marcar como assistido"}
+        </button>
+        <p class="rotulo">Minha nota:</p>
+        <div class="estrelas">${estrelas}</div>
+        <p class="rotulo">Minha anotação:</p>
+        <textarea placeholder="Escreva o que achou do filme..." oninput="salvarAnotacao(${indice}, this.value)">${escapar(d.anotacoes[p.filme] || "")}</textarea>
+    `;
+
+}
+
+function alternarAssistido(indice) {
+
+    const d = lerDados();
+    const filme = personagens[indice].filme;
+
+    if (d.assistidos[filme]) delete d.assistidos[filme];
+    else d.assistidos[filme] = true;
+
+    salvarDados(d);
+    renderDiario(indice);
+
+}
+
+function definirNota(indice, nota) {
+
+    const d = lerDados();
+    const filme = personagens[indice].filme;
+
+    if (d.notas[filme] === nota) delete d.notas[filme];
+    else d.notas[filme] = nota;
+
+    salvarDados(d);
+    renderDiario(indice);
+
+}
+
+function salvarAnotacao(indice, texto) {
+
+    const d = lerDados();
+    const filme = personagens[indice].filme;
+
+    if (texto.trim()) d.anotacoes[filme] = texto;
+    else delete d.anotacoes[filme];
+
+    salvarDados(d);
+
+}
+
+function registrarRecente(p) {
+
+    const d = lerDados();
+
+    d.recentes = [p.filme].concat(d.recentes.filter(f => f !== p.filme)).slice(0, 5);
+
+    salvarDados(d);
+    renderRecentes();
+
+}
+
+function renderRecentes() {
+
+    const area = document.getElementById("recentes");
+    const d = lerDados();
+
+    const itens = d.recentes
+        .map(f => personagens.findIndex(p => p.filme === f))
+        .filter(i => i >= 0);
+
+    if (itens.length === 0) {
+        area.innerHTML = "";
+        return;
+    }
+
+    area.innerHTML = "<strong>Vistos recentemente:</strong><br>" +
+        itens.map(i =>
+            `<button class="botao botao-secundario" onclick="abrirDetalhes(${i})">${personagens[i].filme}</button>`
+        ).join("");
+
+}
+
+
+// ===== QUIZ: QUAL PRINCESA É VOCÊ? =====
+
+const perguntasQuiz = [
+    { texto: "Qual é o seu passatempo favorito?", opcoes: [
+        ["Pintar e criar coisas", "Rapunzel"],
+        ["Dançar", "Genevieve"],
+        ["Surfar e nadar", "Merliah"],
+        ["Estudar e aprender", "Blair"] ] },
+    { texto: "Qual é o seu lugar dos sonhos?", opcoes: [
+        ["Um ateliê de arte", "Rapunzel"],
+        ["Uma escola de sonhos", "Blair"],
+        ["Uma ilha cheia de animais", "Rosella"],
+        ["Um lago encantado na floresta", "Odette"] ] },
+    { texto: "Qual qualidade você mais valoriza?", opcoes: [
+        ["Criatividade", "Rapunzel"],
+        ["Dedicação", "Blair"],
+        ["Carinho com os animais", "Rosella"],
+        ["Coragem", "Odette"] ] },
+    { texto: "Como seria o seu fim de semana ideal?", opcoes: [
+        ["Um dia na praia", "Merliah"],
+        ["Uma aula de balé", "Genevieve"],
+        ["Um passeio pela natureza", "Odette"],
+        ["Ajudar os amigos nos estudos", "Blair"] ] }
+];
+
+const resultadosQuiz = {
+    "Rapunzel": "Barbie como Rapunzel",
+    "Odette": "O Lago dos Cisnes",
+    "Blair": "Escola de Princesas",
+    "Rosella": "A Princesa da Ilha",
+    "Genevieve": "As 12 Princesas Bailarinas",
+    "Merliah": "Vida de Sereia"
+};
+
+function renderQuiz() {
+
+    document.getElementById("quizConteudo").innerHTML =
+        perguntasQuiz.map((q, i) => `
+            <div class="pergunta">
+                <h3>${i + 1}. ${q.texto}</h3>
+                ${q.opcoes.map(o => `
+                    <label><input type="radio" name="q${i}" value="${o[1]}"> ${o[0]}</label>
+                `).join("")}
+            </div>
+        `).join("") +
+        '<button class="botao" onclick="verResultadoQuiz()">Ver meu resultado ♡</button>';
+
+    let salvo = null;
+
+    try { salvo = JSON.parse(localStorage.getItem("barbieQuiz")); } catch (e) {}
+
+    document.getElementById("quizResultado").innerHTML =
+        salvo && resultadosQuiz[salvo.nome] ? htmlResultadoQuiz(salvo.nome, "Seu último resultado") : "";
+
+}
+
+function htmlResultadoQuiz(nome, titulo) {
+
+    const indice = personagens.findIndex(p => p.filme === resultadosQuiz[nome]);
+    const p = personagens[indice];
+
+    return `
+        <div class="resultado-quiz">
+            <h3>${titulo}: você é a ${nome}!</h3>
+            <p><strong>Filme:</strong> ${p.filme}</p>
+            <p>${p.personalidade}</p>
+            <button class="botao" onclick="abrirDetalhes(${indice})">Ver detalhes do filme</button>
+        </div>
+    `;
+
+}
+
+function verResultadoQuiz() {
+
+    const pontos = {};
+
+    for (let i = 0; i < perguntasQuiz.length; i++) {
+
+        const marcada = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (!marcada) {
+            alert("Responda todas as perguntas para ver o resultado!");
+            return;
+        }
+
+        pontos[marcada.value] = (pontos[marcada.value] || 0) + 1;
+
+    }
+
+    const nome = Object.keys(resultadosQuiz)
+        .sort((a, b) => (pontos[b] || 0) - (pontos[a] || 0))[0];
+
+    try { localStorage.setItem("barbieQuiz", JSON.stringify({ nome })); } catch (e) {}
+
+    document.getElementById("quizResultado").innerHTML = htmlResultadoQuiz(nome, "Resultado");
+
+}
+
+
+// ===== MODO ESCURO, DADOS SALVOS E LIMPEZA =====
+
+function aplicarTema(escuro) {
+
+    document.body.classList.toggle("escuro", escuro);
+
+    document.getElementById("btnTema").textContent = escuro ? "☀️ Claro" : "🌙 Escuro";
+
+}
+
+function alternarTema() {
+
+    const escuro = !document.body.classList.contains("escuro");
+
+    aplicarTema(escuro);
+
+    try { localStorage.setItem("barbieTema", escuro ? "escuro" : "claro"); } catch (e) {}
+
+}
+
+const chavesSalvas = ["favoritosV2", "barbieDados", "barbieFiltros", "barbieTema", "barbieQuiz"];
+
+function atualizarDadosSalvos() {
+
+    const saida = {};
+
+    chavesSalvas.forEach(k => {
+
+        const v = localStorage.getItem(k);
+
+        if (v === null) return;
+
+        try { saida[k] = JSON.parse(v); } catch (e) { saida[k] = v; }
+
+    });
+
+    document.getElementById("dadosSalvos").textContent = JSON.stringify(saida, null, 2);
+
+}
+
+function limparDados() {
+
+    if (!confirm("Apagar favoritos, notas, anotações e preferências deste navegador?")) return;
+
+    chavesSalvas.forEach(k => localStorage.removeItem(k));
+
+    location.reload();
+
+}
+
+
+// INICIALIZAÇÃO
+
+(function iniciar() {
+
+    let f = {};
+
+    try { f = JSON.parse(localStorage.getItem("barbieFiltros")) || {}; } catch (e) {}
+
+    document.getElementById("busca").value = f.texto || "";
+    document.getElementById("filtroTema").value = f.tema || "";
+    document.getElementById("filtroDecada").value = f.epoca || "";
+    document.getElementById("ordenar").value = f.ordem || "";
+
+    let tema = "";
+
+    try { tema = localStorage.getItem("barbieTema"); } catch (e) {}
+
+    aplicarTema(tema === "escuro");
+
+    atualizarProgresso();
+    renderRecentes();
+    pesquisar();
+
+})();
+
+</script>
+
+</body>
+</html>
